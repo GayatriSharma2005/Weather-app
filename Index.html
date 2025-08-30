@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link href="Style.css" rel="Stylesheet">
+</head>
+<body>
+    <div class="card">
+        <div class="search">
+            <input type="text" placeholder="Enter City Name" spellcheck="false" class="input">
+            <button class="Enter"><img src="Search.jpg"> </button>
+        </div>
+        <div class="weather">
+            <img src="Cloudy.png" class="weather-icon">
+            <h1 class="degree">22°C</h1>
+            <h2 class="city">India</h2>
+            <h3 class="written">Cloudy</h3>
+            </div>
+            <div class="align">
+            <div class="details1">
+                <div class="hum">
+                    <img src="Humidity.png">
+                    <div class="humidity">50%</div>
+                    <p class="text">Humidity</p>
+                </div>
+                </div>
+            
+            <div class="details">
+                <div class="col">
+                    <img src="wind-removebg-preview.png">
+                    <div class="wind1">15 </div><p class="km"> km/hr</p>
+                    
+                    <p class="text1">wind speed</p>
+                </div>
+            </div>
+            </div>
+           
+           
+          
+            
+       
+  
+    <script>
+        const apikey="6e4ed629c05f96c99203680fd16b7829 ";
+        const apiurl="https://api.openweathermap.org/data/2.5/weather?units=metric&q="
+        const searchBox=document.querySelector(".input");
+         const searchBtn=document.querySelector(".search button");
+        const weatherIcon=document.querySelector(".weather-icon");
+        const a=document.querySelector(".written")
+       
+
+       /* const apiurl="https://api.openwhethermap.org/data/2.5/weather?units=metric&q=banglore";*/
+        async function checkWeather(city){
+            const response=await fetch(apiurl +city+ `&appid=${apikey}`);
+            var data=await response.json();
+            if(data.cod==="404") {
+                alert("city not found!!");
+            }
+            console.log(data);
+            document.querySelector(".city").innerHTML=data.name;
+            document.querySelector(".degree").innerHTML=Math.round(data.main.temp)+"°C";
+            
+            
+            document.querySelector(".humidity").innerHTML=data.main.humidity+"%";
+            document.querySelector(".wind1").innerHTML=data.wind.speed;
+          
+
+
+            if(data.weather[0].main=="Clouds"){
+                weatherIcon.src="Cloudy.png";
+                a.innerHTML="Cloudy"
+
+            }
+            else if(data.weather[0].main=="clear"){
+                weatherIcon.src="clear.png";
+                a.innerHTML="Clear"
+                
+            }
+            else if(data.weather[0].main=="Rain"){
+                weatherIcon.src="Rainy.png";
+                a.innerHTML="Rainy"
+              
+                
+
+            }
+             else if(data.weather[0].main=="Drizzle"){
+                weatherIcon.src="Drizzle.png";
+                a.innerHTML="Drizzle"
+
+
+            }
+             else if(data.weather[0].main=="Mist"){
+                weatherIcon.src="mist.png";
+                a.innerHTML="Mist"
+
+
+            }
+             else if(data.weather[0].main=="Sunny"){
+                weatherIcon.src="sunny.png";
+                a.innerHTML="Sunny"
+
+
+            }
+
+
+        }
+       searchBtn.addEventListener("click",()=>{
+        if(searchBox.value.trim()===""){
+                    alert("Please Enter City Name");
+                }
+               checkWeather(searchBox.value);
+
+        });
+        searchBox.addEventListener('keypress',function(e){
+            if(e.key==="Enter"){
+        
+                if(searchBox.value.trim()===""){
+                    alert("Please Enter City Name");
+                }
+                 checkWeather(searchBox.value);
+                 searchBox.value="";
+
+            }
+        });
+        
+     
+        </script>
+
+
+</body>
+</html>
